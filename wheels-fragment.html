@@ -29,10 +29,11 @@
       <span class="arw-count"></span>
       <button type="button" class="arw-next" aria-label="Next release">Next</button>
     </div>
-    <a href="#experience" class="arw-credits">Experience</a>
+    <button type="button" class="arw-jump-player" aria-controls="ar-preview-dock">Player</button>
+    <a href="#experience" class="arw-credits"><span class="arw-desktop-credits">Experience</span><span class="arw-phone-credits">Artist credits</span></a>
   </div>
   <template id="arw-player-template">
-    <section class="arp-dock" aria-label="Audio preview player" hidden>
+    <section id="ar-preview-dock" class="arp-dock" aria-label="Audio preview player" hidden>
       <section id="ar-tracklist" class="arp-tracklist" aria-labelledby="arp-tracklist-title" aria-describedby="arp-tracklist-artist" hidden>
         <header class="arp-list-head">
           <div class="arp-sleeve-picture" aria-hidden="true"><img class="arp-sleeve-img" alt="" width="90" height="90"></div>

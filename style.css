@@ -158,3 +158,11 @@ html[data-theme=light] .mode-icon:before{display:none}
  :root{--header-height:calc(113px + env(safe-area-inset-top))}
  .shell-head{grid-template-rows:48px 50px;padding-top:calc(6px + env(safe-area-inset-top))}
 }
+
+@media (max-width:700px) and (orientation:portrait) {
+  html[data-view=home] { --header-height:calc(94px + env(safe-area-inset-top)); }
+  html[data-view=home] .shell-head {
+    grid-template-rows:44px 44px; row-gap:0;
+    padding-block:calc(3px + env(safe-area-inset-top)) 3px;
+  }
+}

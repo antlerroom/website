@@ -35,6 +35,8 @@
   const slotCount = 7;
   let position = 0;
   let destination = 0;
+  let committed = 0;
+  let measuredPortrait = portrait.matches;
   let aimingFromDock = false;
   let active = -1;
   let frame = 0;
@@ -85,6 +87,10 @@
   const dock = document.querySelector('.arp-dock');
   const find = selector => dock.querySelector(selector);
   const dockToggle = find('.arp-toggle');
+  wheel.querySelector('.arw-jump-player').addEventListener('click', () => {
+    dock.scrollIntoView({block:'end', behavior:'instant'});
+    dockToggle.focus({preventScroll:true});
+  });
   const dockListen = find('.arp-listen');
   const dockSleeve = find('.arp-pack');
   let serviceOpener = dockListen;
@@ -745,21 +751,31 @@
     counter.textContent = pad(index + 1) + ' / ' + pad(records.length);
   }
 
+  function portraitSize() {
+    return Math.min(width * .70, height * .90);
+  }
+  function portraitStride(size) {
+    // A resting neighbour leaves five percent of its sleeve visible at either edge.
+    return width * .45 + size * .46;
+  }
+  function portraitDragSpan(axis) {
+    return axis === 'x' ? portraitStride(portraitSize()) : Math.min(width,height);
+  }
   function draw() {
-    updateInfo(wrap(Math.round(position),records.length));
+    const mobile = portrait.matches;
+    const centre = Math.round(position);
+    updateInfo(wrap(mobile ? committed : centre,records.length));
     previous.disabled = next.disabled = records.length < 2;
     if (!width || !height) return;
-    const mobile = portrait.matches;
-    const size = Math.min(width * (mobile ? .42 : .302), height * (mobile ? .59 : .515));
-    const stride = Math.min(height * (mobile ? .515 : .43), size * 1.03);
-    const centre = Math.round(position);
+    const size = mobile ? portraitSize() : Math.min(width * .302, height * .515);
+    const stride = mobile ? portraitStride(size) : Math.min(height * .43, size * 1.03);
 
     for (let offset = -3; offset <= 3; offset++) {
       const logical = centre + offset;
       const index = wrap(logical, records.length);
       const delta = logical - position;
       const abs = Math.abs(delta);
-      const visible = records.length === 1 ? offset === 0 : abs <= 2.65;
+      const visible = records.length === 1 ? offset === 0 : abs <= (mobile ? 1.6 : 2.65);
       for (let side = 0; side < 2; side++) {
         const slot = objects[side][wrap(logical, slotCount)];
         slot.object.hidden = !visible;
@@ -775,19 +791,32 @@
           }
         }
         slot.object.dataset.logical = String(logical);
-        slot.object.classList.toggle('arw-current', logical === centre);
+        slot.object.classList.toggle('arw-current', logical === (mobile ? committed : centre));
+        slot.object.style.width = size + 'px';
+        slot.object.style.height = size + 'px';
+        if (mobile) {
+          // Centre the sleeve and its exposed vinyl as a single object. The neighbouring
+          // records slide back into their covers as they reach the edges of the field.
+          const depth = Math.min(1, abs);
+          const reveal = size * .16 * (1 - depth);
+          const scale = 1 - .08 * depth;
+          const x = (width - size) / 2 + delta * stride + (side ? .5 : -.5) * reveal;
+          const y = (height - size) / 2;
+          slot.object.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0) scale(' + scale + ')';
+          slot.object.style.opacity = String(1 - .48 * depth);
+          slot.object.style.zIndex = String(20 - Math.round(depth * 5));
+          continue;
+        }
         const direction = side ? -1 : 1;
         const displacement = delta * direction;
         const depth = Math.min(abs, 2.65);
-        const origin = side ? sideWidth - width * (mobile ? .242 : .172) : width * (mobile ? .242 : .172);
-        const x = origin - direction * width * (mobile ? .052 : .042) * Math.pow(depth, 1.48);
+        const origin = side ? sideWidth - width * .172 : width * .172;
+        const x = origin - direction * width * .042 * Math.pow(depth, 1.48);
         const y = height * .5 + displacement * stride * (1 - .05 * depth);
         const scale = 1 - Math.min(.34, depth * .115);
         const pitch = Math.max(-67,Math.min(67,displacement * -43)) + (side ? 2 : -2);
-        const yaw = direction * (mobile ? -16 : -22) * (1 - depth * .08);
-        const tilt = direction * (mobile ? -6 : -7.5) + displacement * direction * 7;
-        slot.object.style.width = size + 'px';
-        slot.object.style.height = size + 'px';
+        const yaw = direction * -22 * (1 - depth * .08);
+        const tilt = direction * -7.5 + displacement * direction * 7;
         slot.object.style.transform = 'translate3d(' + (x-size/2) + 'px,' + (y-size/2) + 'px,0) perspective(' + size*3.6 + 'px) rotateX(' + pitch + 'deg) rotateY(' + yaw + 'deg) rotateZ(' + tilt + 'deg) scale(' + scale + ')';
         slot.object.style.opacity = String(Math.max(.16, 1 - .215 * depth));
         slot.object.style.zIndex = String(20 - Math.round(depth * 5));
@@ -799,8 +828,8 @@
     frame = 0;
     const dt = Math.max(1, Math.min(50, time-(lastTime || time-16)));
     lastTime = time;
-    if (reduced.matches || Math.abs(destination-position) < .001) {
-      position = reduced.matches ? Math.round(destination) : destination;
+    if (drag?.mobile || reduced.matches || Math.abs(destination-position) < .001) {
+      position = reduced.matches && !drag?.mobile ? Math.round(destination) : destination;
       draw();
       if (Number.isInteger(position) && !drag && !scrollTimer && lastAnnouncement !== active) {
         reader.textContent = (active+1) + ' of ' + records.length + '. ' + title.textContent + ' by ' + artist.textContent;
@@ -814,9 +843,13 @@
     frame = requestAnimationFrame(animate);
   }
 
-  function aim(value, fromDock = false) {
+  function aim(value, fromDock = false, commit = true) {
     aimingFromDock = fromDock;
     destination = records.length > 1 ? value : 0;
+    if (commit && !drag && Number.isInteger(destination)) {
+      committed = destination;
+      if (portrait.matches) updateInfo(wrap(committed,records.length));
+    }
     if (!frame) frame = requestAnimationFrame(animate);
   }
   function settleWheel() {
@@ -836,6 +869,13 @@
     width = field.clientWidth;
     height = field.clientHeight;
     sideWidth = sides[0].clientWidth;
+    if (measuredPortrait !== portrait.matches) {
+      settleWheel();
+      if (drag) finishDrag({pointerId:drag.id},true);
+      committed = Math.round(destination);
+      position = destination = committed;
+      measuredPortrait = portrait.matches;
+    }
     draw();
   }
   const header = document.querySelector('.shell-head');
@@ -864,17 +904,19 @@
     if (top < -8) return;
     event.preventDefault();
     if (!scrollTimer) {
-      scrollStart = Math.round(destination);
+      scrollStart = portrait.matches ? committed : Math.round(destination);
       scrollSum = 0;
     }
     clearTimeout(scrollTimer);
     scrollSum += delta;
-    const raw = destination + delta/Math.max(100, Math.min(175,height*.26));
-    aim(raw);
+    const sensitivity = Math.max(100, Math.min(175,height*.26));
+    const raw = portrait.matches ? scrollStart + Math.max(-1, Math.min(1, scrollSum / sensitivity)) : destination + delta / sensitivity;
+    aim(raw,false,false);
     scrollTimer = setTimeout(() => {
       scrollTimer = 0;
       let target = Math.round(destination);
-      if (target===scrollStart && Math.abs(scrollSum)>16) target += Math.sign(scrollSum);
+      if (portrait.matches) target = scrollStart + (Math.abs(scrollSum) > 16 ? Math.sign(scrollSum) : 0);
+      else if (target===scrollStart && Math.abs(scrollSum)>16) target += Math.sign(scrollSum);
       aim(target);
     },135);
   }, {passive:false});
@@ -884,7 +926,10 @@
     settleWheel();
     const side = event.currentTarget;
     const now = performance.now();
-    drag = {id:event.pointerId,side,x:event.clientX,y:event.clientY,start:position,last:position,time:now,velocity:0,moved:false,axis:null,hit:event.target.closest('.arw-object')};
+    const hit = event.target.closest('.arw-object');
+    drag = {id:event.pointerId,side,x:event.clientX,y:event.clientY,start:position,last:position,time:now,velocity:0,moved:false,axis:null,
+      hit:hit ? Number(hit.dataset.logical) : null,mobile:portrait.matches,anchor:committed,distance:0};
+    if (drag.mobile) destination = position;
     side.setPointerCapture(event.pointerId);
     wheel.classList.add('is-dragging');
   }
@@ -895,9 +940,12 @@
     if (!drag.axis && Math.max(Math.abs(dx),Math.abs(dy)) > 5) drag.axis = Math.abs(dx)>Math.abs(dy) ? 'x' : 'y';
     if (!drag.axis) return;
     drag.moved = true;
-    const physical = drag.axis === 'x' ? -dx : dy * (drag.side.dataset.side === 'a' ? -1 : 1);
-    const displacement = physical / Math.max(90,Math.min(240,(drag.axis==='x'?width:height)*.36));
-    const value = drag.start + displacement;
+    const physical = drag.axis === 'x' ? -dx : (drag.mobile || drag.side.dataset.side === 'a' ? -dy : dy);
+    drag.distance = physical;
+    const span = drag.mobile ? portraitDragSpan(drag.axis)
+      : Math.max(90,Math.min(240,(drag.axis==='x'?width:height)*.36));
+    const proposed = drag.start + physical / Math.max(1, span);
+    const value = drag.mobile ? Math.max(drag.anchor - 1, Math.min(drag.anchor + 1, proposed)) : proposed;
     if (value === drag.last) return;
     const now = performance.now();
     const speed = (value-drag.last)/Math.max(8, now-drag.time);
@@ -914,9 +962,21 @@
     drag = null;
     wheel.classList.remove('is-dragging');
     if (gesture.side.hasPointerCapture(event.pointerId)) gesture.side.releasePointerCapture(event.pointerId);
-    if (cancelled) { aim(Math.round(destination)); return; }
+    if (cancelled) { aim(gesture.mobile ? gesture.anchor : Math.round(destination)); return; }
     if (!gesture.moved) {
-      if (gesture.hit && !gesture.axis) aim(Number(gesture.hit.dataset.logical));
+      if (gesture.hit !== null && !gesture.axis) aim(gesture.hit);
+      else if (gesture.mobile) aim(gesture.anchor);
+      return;
+    }
+    if (gesture.mobile) {
+      // Use the net movement at lift, so returning to the starting point cancels a
+      // swipe. A deliberate flick needs less distance, but can still turn only one sleeve.
+      const distance = Math.abs(gesture.distance);
+      const direction = Math.sign(gesture.distance);
+      const threshold = Math.max(32,Math.min(58,(gesture.axis === 'x' ? width : height) * .14));
+      const span = portraitDragSpan(gesture.axis);
+      const flick = distance >= 20 && performance.now() - gesture.time < 100 && gesture.velocity * direction * span >= .32;
+      aim(gesture.anchor + (distance >= threshold || flick ? direction : 0));
       return;
     }
     const momentum = performance.now()-gesture.time<120 ? Math.max(-1.1,Math.min(1.1,gesture.velocity*95)) : 0;
