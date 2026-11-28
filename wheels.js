@@ -164,8 +164,9 @@
     const song = tracks[active]?.[same ? playingTrack : defaultTracks[active]];
     if (record) {
       preview.classList.toggle('is-active',same && loadingOrPlaying);
-      previewLabel.textContent = same ? wording : 'Play preview';
-      preview.setAttribute('aria-label', previewLabel.textContent+' · '+(song?.title || record.title));
+      const action = same ? wording : 'Play preview';
+      previewLabel.textContent = portrait.matches && action === 'Play preview' ? 'Preview' : action;
+      preview.setAttribute('aria-label', action+' · '+(song?.title || record.title));
     }
     const showTransport = same && audio !== null && playback !== 'error';
     if (showTransport) {
@@ -752,7 +753,7 @@
   }
 
   function portraitSize() {
-    return Math.min(width * .70, height * .90);
+    return Math.min(width * .74, height * .90);
   }
   function portraitStride(size) {
     // A resting neighbour leaves five percent of its sleeve visible at either edge.
@@ -801,7 +802,8 @@
           const reveal = size * .16 * (1 - depth);
           const scale = 1 - .08 * depth;
           const x = (width - size) / 2 + delta * stride + (side ? .5 : -.5) * reveal;
-          const y = (height - size) / 2;
+          const spareHeight = height - size;
+          const y = spareHeight - Math.min(spareHeight / 2, Math.max(24, spareHeight * .25));
           slot.object.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0) scale(' + scale + ')';
           slot.object.style.opacity = String(1 - .48 * depth);
           slot.object.style.zIndex = String(20 - Math.round(depth * 5));
@@ -875,6 +877,7 @@
       committed = Math.round(destination);
       position = destination = committed;
       measuredPortrait = portrait.matches;
+      updateButtons();
     }
     draw();
   }

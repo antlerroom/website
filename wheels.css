@@ -91,7 +91,8 @@ html[data-theme=light] .arw-service:hover,html[data-theme=light] .arw-service:fo
   .arw-field { position:relative; inset:auto; min-width:0; }
   .arw-side { width:100%; touch-action:pinch-zoom; }
   .arw-side-a { z-index:1; }
-  .arw-side-b,.arw-side-b .arw-object { pointer-events:none; }
+  .arw-side-b { z-index:0; pointer-events:none; }
+  .arw-side-b .arw-object { pointer-events:none; }
   .arw-vinyl-set { filter:none; }
   .arw-vinyl { inset:0; width:100%; }
   .arw-inner { display:none; }
@@ -126,7 +127,7 @@ html[data-theme=light] .arw-service:hover,html[data-theme=light] .arw-service:fo
     font-size:.8125rem;
   }
   .arw-foot .arw-hint { display:none; }
-  .arw-controls { gap:8px; }
+  .arw-controls { gap:clamp(3px,1.4vw,8px); }
   .arw-controls button,.arw-credits { display:grid; place-items:center; min-width:44px; min-height:44px; padding:0; }
   .arw-controls button:first-child { justify-content:start; }
   .arw-controls { grid-column:1; }
