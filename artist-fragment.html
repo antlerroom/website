@@ -1,0 +1,51 @@
+<div class="artist-index" data-artist-index>
+  <header class="artist-index-head">
+    <div class="artist-section-menu">
+      <h1 id="artist-featured-heading">Featured artists</h1>
+      <button data-go-collaborators type="button">Collaborators <span aria-hidden="true">↓</span></button>
+    </div>
+    <label class="artist-search"><span>Find an artist</span><input type="search" data-artist-search placeholder="Name / title" aria-label="Find an artist by name or recording title" autocomplete="off"></label>
+  </header>
+  <div class="artist-index-spread">
+    <div class="artist-list-column">
+      <ol class="artist-names" data-artist-names aria-label="Featured artists"></ol>
+      <section class="artist-collaborators" data-artist-collaborators aria-labelledby="artist-collaborators-heading">
+        <h2 id="artist-collaborators-heading" tabindex="-1">Collaborators</h2>
+        <ol class="artist-names" data-collaborator-names aria-labelledby="artist-collaborators-heading"></ol>
+      </section>
+      <p class="artist-empty" data-artist-empty hidden role="status">No matching artists.</p>
+    </div>
+    <aside class="artist-preview" aria-label="Selected artist">
+      <button class="artist-print" data-artist-preview-button type="button" aria-haspopup="dialog" aria-controls="artist-profile-dialog">
+        <img data-artist-preview-photo alt="">
+        <span class="artist-image-credit" data-artist-preview-image-credit hidden>Release artwork</span>
+        <span class="artist-print-action">Open profile <span aria-hidden="true">+</span></span>
+      </button>
+      <div class="artist-preview-caption"><strong data-artist-preview-name></strong><span data-artist-preview-genre></span></div>
+      <nav class="artist-dsps" data-artist-preview-links aria-label="Selected artist’s music and social profiles"></nav>
+      <p class="artist-preview-bio" data-artist-preview-bio></p>
+      <div class="artist-preview-stat" data-artist-preview-stat hidden></div>
+    </aside>
+  </div>
+  <dialog id="artist-profile-dialog" class="artist-profile" aria-labelledby="artist-profile-name">
+    <div class="artist-profile-tools">
+      <span data-artist-profile-label aria-hidden="true"></span>
+      <button class="artist-profile-close" type="button" data-artist-close aria-label="Close artist profile">×</button>
+    </div>
+    <article class="artist-profile-inner">
+      <div class="artist-profile-photo"><img data-artist-dialog-photo alt=""><span class="artist-image-credit" data-artist-dialog-image-credit hidden>Release artwork</span></div>
+      <div class="artist-profile-copy">
+        <p class="artist-profile-genre" data-artist-dialog-genre></p>
+        <h2 id="artist-profile-name"></h2>
+        <nav class="artist-dsps" data-artist-links aria-label="Artist’s music and social profiles"></nav>
+        <p class="artist-profile-bio" data-artist-dialog-bio></p>
+        <div class="artist-profile-evidence" data-artist-metric hidden></div>
+        <nav class="artist-profile-links" data-artist-more-links aria-label="More from the artist"></nav>
+      </div>
+      <section class="artist-discography" data-discography hidden aria-labelledby="artist-discography-heading">
+        <h3 id="artist-discography-heading">Antler Room discography</h3>
+        <ul data-discography-list></ul>
+      </section>
+    </article>
+  </dialog>
+</div>

@@ -1,0 +1,76 @@
+<section id="release-wheel" class="arw" aria-label="Release archive" tabindex="-1">
+  <div class="arw-field" aria-hidden="true">
+    <div class="arw-side arw-side-a" data-side="a"></div>
+    <div class="arw-side arw-side-b" data-side="b"></div>
+  </div>
+  <div class="arw-centre">
+    <div class="arw-record-info">
+      <p class="arw-artist"></p>
+      <h1 class="arw-title"></h1>
+      <time class="arw-date"></time>
+    </div>
+    <div class="arw-player">
+      <div class="arw-player-pill">
+        <button type="button" class="arw-preview" hidden><span class="arw-metal-key" aria-hidden="true"><i class="arw-play-icon"></i></span><span class="arw-play-label">Play preview</span></button>
+        <button type="button" class="arw-stream-toggle" aria-controls="arw-services" aria-expanded="false"><span>Listen on</span><i aria-hidden="true"></i></button>
+      </div>
+      <button class="arw-choose-tracks" type="button" aria-expanded="false" aria-controls="ar-tracklist" hidden><i class="arp-list-symbol" aria-hidden="true"></i><span>Tracks</span></button>
+      <div class="arw-services" id="arw-services" role="group" aria-label="Streaming services" hidden></div>
+      <div class="arw-transport" role="group" aria-label="Current release preview" hidden>
+        <span class="arw-preview-track"></span>
+        <div class="arw-progress-row"><span class="arw-time">0:00</span><span class="arp-seek-bed"><input class="arw-seek" type="range" min="0" max="1" step="0.1" value="0" aria-label="Seek current release preview" disabled></span><span class="arw-duration">–:––</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="arw-foot">
+    <span class="arw-hint"><span class="arw-desktop-hint">Scroll or drag to browse</span><span class="arw-mobile-hint">Swipe artwork</span></span>
+    <div class="arw-controls" role="group" aria-label="Browse releases">
+      <button type="button" class="arw-prev" aria-label="Previous release">Prev</button>
+      <span class="arw-count"></span>
+      <button type="button" class="arw-next" aria-label="Next release">Next</button>
+    </div>
+    <a href="#experience" class="arw-credits">Experience</a>
+  </div>
+  <template id="arw-player-template">
+    <section class="arp-dock" aria-label="Audio preview player" hidden>
+      <section id="ar-tracklist" class="arp-tracklist" aria-labelledby="arp-tracklist-title" aria-describedby="arp-tracklist-artist" hidden>
+        <header class="arp-list-head">
+          <div class="arp-sleeve-picture" aria-hidden="true"><img class="arp-sleeve-img" alt="" width="90" height="90"></div>
+          <div class="arp-sleeve-copy">
+            <p class="arp-edition"><span class="arp-sleeve-format"></span><span class="arp-sleeve-count"></span></p>
+            <h2 id="arp-tracklist-title"></h2>
+            <p id="arp-tracklist-artist"></p>
+          </div>
+          <button type="button" class="arp-list-close" aria-label="Collapse tracklist"><span aria-hidden="true"></span></button>
+        </header>
+        <ol class="arp-songs" aria-label="Tracks in release order"></ol>
+      </section>
+      <div class="arp-body">
+        <div class="arp-face">
+          <button class="arp-pack" type="button" aria-label="Listening services for this release" aria-expanded="false" aria-controls="arp-services"><span class="arp-mini-record" aria-hidden="true"><img class="arp-paper-label" alt=""></span><img class="arp-art" alt="" width="48" height="48"></button>
+          <div class="arp-ident"><strong class="arp-track"></strong><span class="arp-artist"></span></div>
+          <div class="arp-controls" role="group" aria-label="Playback">
+            <button class="arp-back" type="button" aria-label="Play previous release" title="Previous release"><i aria-hidden="true"></i></button>
+            <button class="arp-toggle" type="button" aria-label="Play preview"><span class="arw-metal-key" aria-hidden="true"><i class="arw-play-icon"></i></span></button>
+            <button class="arp-forward" type="button" aria-label="Play next release" title="Next release"><i aria-hidden="true"></i></button>
+          </div>
+          <button class="arp-close" type="button" aria-label="Close player and stop playback"><span aria-hidden="true">×</span></button>
+        </div>
+        <div class="arp-aux">
+          <div class="arp-tools" role="group" aria-label="Release options">
+            <button class="arp-listen" type="button" aria-expanded="false" aria-controls="arp-services">Listen<i class="arp-disclose" aria-hidden="true"></i></button>
+            <button type="button" class="arp-choose-tracks" aria-expanded="false" aria-controls="ar-tracklist"><i class="arp-list-symbol" aria-hidden="true"></i>Tracks</button>
+          </div>
+          <div class="arp-timeline"><span class="arp-now">0:00</span><span class="arp-seek-bed"><input class="arp-seek" type="range" min="0" max="1" step="0.1" value="0" aria-label="Seek preview" disabled></span><span class="arp-total">–:––</span></div>
+        </div>
+      </div>
+      <section class="arp-services" id="arp-services" aria-labelledby="arp-listen-title" hidden>
+        <header><div><span>Listen on</span><h2 id="arp-listen-title"></h2></div><button class="arp-services-close" type="button" aria-label="Close listening services">×</button></header>
+        <div class="arp-destinations"></div>
+      </section>
+      <div class="arp-recovery" hidden><p class="arp-recovery-text" role="status"></p><button type="button" class="arp-embed-toggle">Open Apple player</button><div class="arp-embed" hidden></div></div>
+      <span class="arw-sr arp-announce" role="status"></span>
+    </section>
+  </template>
+  <p class="arw-sr" aria-live="polite" aria-atomic="true"></p>
+</section>
