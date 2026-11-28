@@ -845,8 +845,12 @@
     observer.observe(field);
     if (header) observer.observe(header);
   } else window.addEventListener('resize', measure);
-  portrait.addEventListener('change', measure);
-  reduced.addEventListener('change', () => aim(Math.round(destination)));
+  function onMediaChange(query, listener) {
+    if (query.addEventListener) query.addEventListener('change', listener);
+    else query.addListener(listener);
+  }
+  onMediaChange(portrait, measure);
+  onMediaChange(reduced, () => aim(Math.round(destination)));
   measure();
 
   wheel.addEventListener('wheel', event => {
@@ -890,11 +894,11 @@
     const dy = event.clientY-drag.y;
     if (!drag.axis && Math.max(Math.abs(dx),Math.abs(dy)) > 5) drag.axis = Math.abs(dx)>Math.abs(dy) ? 'x' : 'y';
     if (!drag.axis) return;
-    if (portrait.matches && event.pointerType === 'touch' && drag.axis === 'y') return;
     drag.moved = true;
     const physical = drag.axis === 'x' ? -dx : dy * (drag.side.dataset.side === 'a' ? -1 : 1);
     const displacement = physical / Math.max(90,Math.min(240,(drag.axis==='x'?width:height)*.36));
     const value = drag.start + displacement;
+    if (value === drag.last) return;
     const now = performance.now();
     const speed = (value-drag.last)/Math.max(8, now-drag.time);
     drag.velocity = drag.velocity*.45 + speed*.55;
@@ -904,6 +908,8 @@
   }
   function finishDrag(event,cancelled) {
     if (!drag || drag.id !== event.pointerId) return;
+    // A quick flick can deliver its final displacement on pointerup.
+    if (!cancelled) dragMove(event);
     const gesture = drag;
     drag = null;
     wheel.classList.remove('is-dragging');
@@ -924,7 +930,9 @@
     side.addEventListener('pointermove',dragMove);
     side.addEventListener('pointerup',e=>finishDrag(e,false));
     side.addEventListener('pointercancel',e=>finishDrag(e,true));
-    side.addEventListener('lostpointercapture',e=>finishDrag(e,true));
+    side.addEventListener('lostpointercapture',e=>{
+      if (e.target === side) finishDrag(e,true);
+    });
   });
   document.addEventListener('keydown', event => {
     if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;

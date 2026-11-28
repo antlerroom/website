@@ -79,7 +79,8 @@ html[data-theme=light] .arw-service:hover,html[data-theme=light] .arw-service:fo
 @media(max-width:700px) and (orientation:portrait){
   .arw{min-height:515px;--arw-gutter:16px}
   .arw-field{inset:0 0 38%;mask-image:linear-gradient(transparent,#000 7%,#000 83%,transparent 100%)}
-  .arw-side{width:50%;touch-action:pan-y}
+  /* One finger turns the reels. Two fingers can still zoom the page. */
+  .arw-side{width:50%;touch-action:pinch-zoom}
   .arw-centre{top:auto;bottom:89px;left:10%;right:10%;transform:none;min-height:130px;display:grid;align-items:end}
   .arw-title{font-size:clamp(37px,10vw,67px);line-height:.96}
   .arw-artist{font-size:14px;margin-bottom:7px}
@@ -88,7 +89,7 @@ html[data-theme=light] .arw-service:hover,html[data-theme=light] .arw-service:fo
   .arw-foot{min-height:60px;gap:5px;grid-template-columns:1fr auto 1fr;font-size:12px}
   .arw-hint{max-width:90px}
   .arw-mobile-hint{display:inline}.arw-desktop-hint{display:none}
-  .arw-controls{gap:5px}.arw-controls button{padding:10px 4px}
+  .arw-controls{gap:5px}.arw-controls button{min-width:44px;min-height:44px;padding:10px 4px}
   .arw-inner-print{font-size:8px}
 }
 @media(max-height:560px) and (orientation:landscape){
