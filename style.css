@@ -44,18 +44,18 @@ html[data-theme=light] .studio-surface{
 html[data-theme=light]:has(#artists:not([hidden])) .studio-surface{
  --field-landscape:url(media/field-bank-light.webp);--field-portrait:url(media/field-bank-mobile-light.webp);
 }
-/* The About room is a still from the label’s listening-desk film. */
+/* About courtyard */
 html:has(#info:not([hidden])) .studio-surface{
  background:#162024;
- --field-landscape:url(media/listening-room-dusk.webp);
- --field-portrait:url(media/listening-room-dusk-mobile.webp);
- --field-shade:linear-gradient(105deg,#11181e71 0%,#101c2136 42%,#0f1b1e24 72%,#111b2044 100%);
+ --field-landscape:url(media/about-colonnade.webp);
+ --field-portrait:url(media/about-colonnade-mobile.webp);
+ --field-shade:linear-gradient(105deg,#071310ab 0%,#0c181557 45%,#0b18142e 72%,#10181154 100%);
 }
 html[data-theme=light]:has(#info:not([hidden])) .studio-surface{
  background:#cbd1c7;
- --field-landscape:url(media/listening-room-paper.webp);
- --field-portrait:url(media/listening-room-paper-mobile.webp);
- --field-shade:linear-gradient(105deg,#f0f0e951 0%,#e6e9e019 45%,#dfe6de09 72%,#eef0e62a 100%);
+ --field-landscape:url(media/about-colonnade.webp);
+ --field-portrait:url(media/about-colonnade-mobile.webp);
+ --field-shade:linear-gradient(105deg,#eeefe4e8 0%,#e7ebdfcd 45%,#e2e9ddba 72%,#eef0e3c7 100%);
 }
 html:has(#info:not([hidden])) .studio-reflection{background:linear-gradient(0deg,#10191d44,transparent 32%)}
 html[data-theme=light]:has(#info:not([hidden])) .studio-reflection{background:linear-gradient(0deg,#d5ddd426,transparent 32%)}
