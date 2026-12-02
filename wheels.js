@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const wheel = document.getElementById('release-wheel');
-  const catalogue = window.AR?.releases;
+  const catalogue = window.AR?.releases?.filter(record => record.showOnHome !== false);
   if (!wheel || !catalogue?.length) return;
   const featured = ["where's bliss?", 'Plan', 'lost without you', 'Secrets', 'Flowing Water', 'One To Watch (feat. scruz)'];
   const leads = featured.map(title => catalogue.find(record => record.title === title)).filter(Boolean);

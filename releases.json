@@ -567,6 +567,7 @@
   },
   {
     "title": "while the city sleeps",
+    "showOnHome": false,
     "artist": "raketanadluh",
     "year": 2026,
     "date": "2026-09-16",

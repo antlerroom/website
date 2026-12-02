@@ -5,8 +5,8 @@
  const find=selector=>info.querySelector(selector);
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const profiles={
-  joey:{name:'Joey Schoen',role:'A&R and operations',photo:'media/joey.webp',copy:['Joey runs A&R and label operations at Antler Room, from the first demo through release.','He was Head of A&R at NCS and Kurate Music. At Kurate he managed Øneheart and .diedlonely, brought Øneheart and Moby together on “lagrange point” and signed records from Andrea Vanzo, Cult Member and many others.'],source:'https://joeyschoen.com',link:'Joey’s website'},
-  vova:{name:'Vova Sutyagin',role:'Marketing and technology',photo:'media/vova.webp',copy:['Vova leads marketing and technology at Antler Room. His team makes videos for our releases and works directly with creators using the music.','Before Antler Room, he was Head of Marketing at Kurate Music.'],source:'https://antlerroom.co.uk/#team',link:'Team profile'}
+  joey:{name:'Joey Schoen',role:'A&R and operations',photo:'media/joey.webp',copy:["Joey is a director at Antler Room and runs A&R and label operations. He previously served as Head of A&R at NoCopyrightSounds (NCS) and Kurate Music.", "At Kurate, Joey managed Øneheart and .diedlonely, brought Øneheart and Moby together on “lagrange point” and signed records from Andrea Vanzo, Cult Member, Caleb Arredondo, Gibran Alcocer and many more."],source:'https://joeyschoen.com',link:'Joey’s website'},
+  vova:{name:'Vova Sutyagin',role:'Marketing',photo:'media/vova.webp',copy:["Vova leads marketing at Antler Room. He and his team direct the creative work on our campaigns and work directly with creators to grow and measure each release’s reach online.", "Before Antler Room, Vova was Head of Marketing at Kurate Music, where his campaigns helped generate billions of streams and trillions of social views."],source:'https://antlerroom.co.uk/#team',link:'Team profile'}
  };
  const people=window.AR?.experience||[];
  const founderDialog=find('#ar-founder-dialog');
