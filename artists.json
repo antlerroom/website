@@ -2,7 +2,7 @@
   {
     "name": "namesbliss",
     "genre": "UK Rap",
-    "bio": "We released where’s bliss? with namesbliss and signature sound. He was Spotify’s Rap UK cover artist, with “Lively & Stravagant” at the top of the playlist.",
+    "bio": "We released where’s bliss? with London rapper namesbliss and signature sound. The album brings together voices from across the UK, from Thamesmead’s Paul Stephan to Bristol soul singer Alamay. Spotify put namesbliss on the Rap UK cover and opened the playlist with “Lively & Stravagant”.",
     "image": "media/artists/namesbliss.webp",
     "links": [
       {
@@ -99,13 +99,18 @@
         "artist": "namesbliss",
         "kind": "album",
         "url": "https://music.apple.com/gb/album/wheres-bliss/6791694293"
+      },
+      {
+        "kind": "image",
+        "text": "Rap UK cover",
+        "url": "media/namesbliss-rap-uk.jpg"
       }
     ]
   },
   {
     "name": "LÖVI",
     "genre": "Outsider House",
-    "bio": "Our single with LÖVI, “lost without you”, passed 50,000 streams 18 days after release.",
+    "bio": "LÖVI is a leading voice in the new wave of outsider house. Our single together, “lost without you”, has found a home among the listeners shaping that scene.",
     "image": "media/artists/lovi.webp",
     "links": [
       {
@@ -155,7 +160,7 @@
   {
     "name": "Pat",
     "genre": "UK Rap",
-    "bio": "Pat learned English through grime after moving from Poland to the UK. He teamed up with Zdot on “Plan”.",
+    "bio": "UK-based Polish rapper Pat learned English through grime. On our single “Plan”, he brings his Polish roots and UK influences together over a beat by West London producer Zdot.",
     "image": "media/artists/pat.webp",
     "links": [
       {
@@ -293,7 +298,7 @@
   {
     "name": "Pet Motel",
     "genre": "Alternative",
-    "bio": "Pet Motel is Darrell McKenney’s solo lo-fi rock project. We released his EP Hold and album Remember.",
+    "bio": "Pet Motel is Darrell McKenney’s solo lo-fi rock project. His songs pair the haze of shoegaze guitars with the intimacy of lo-fi indie rock.",
     "featuredRelease": {
       "title": "Hold",
       "image": "media/covers/1896349761.webp",
@@ -375,7 +380,7 @@
   {
     "name": "house red",
     "genre": "Jazz House",
-    "bio": "London’s house red makes jazz house with muscato, from “Burgundy” to our single “Melita”.",
+    "bio": "London’s house red brings a live player’s touch to jazz house. On our single “Melita”, muscato’s woodwind playing sits right in the pocket of the house groove.",
     "image": "media/artists/house-red.webp",
     "links": [
       {
@@ -455,7 +460,7 @@
   {
     "name": "GG Magree",
     "genre": "Electronic",
-    "bio": "Australian singer and producer GG Magree sang on “Frontlines” with Zeds Dead and NGHTMRE. On “Taste Like Heaven”, she joins brothel.",
+    "bio": "Australian singer and producer GG Magree joins brothel. on our single “Taste Like Heaven”.",
     "image": "media/artists/gg-magree.webp",
     "imageSource": "https://i.scdn.co/image/ab6761610000e5ebf784e061371be04d98b542e5",
     "links": [
@@ -504,7 +509,7 @@
   {
     "name": "brothel.",
     "genre": "Wave / electronic",
-    "bio": "US producer brothel. draws on wave and witch house. He made “Taste Like Heaven” with GG Magree.",
+    "bio": "Drawing on wave and witch house, US producer brothel. helped carry those underground sounds to a wider audience. His production meets GG Magree’s vocals on our single “Taste Like Heaven”.",
     "featuredRelease": {
       "title": "Taste Like Heaven",
       "image": "media/covers/1896352205.webp",
@@ -550,7 +555,7 @@
   {
     "name": "Eleftherios",
     "genre": "Ambient",
-    "bio": "Melbourne producer Eleftherios recast “4 Raws” as an ambient piece. We also released his single “Comfort Chain”.",
+    "bio": "Melbourne producer Eleftherios finds ambient music in unexpected places. On our release “4 Raws”, he reimagines a rap record as an ambient piece. We also released his solo single “Comfort Chain”.",
     "image": "media/artists/eleftherios.webp",
     "links": [
       {
@@ -606,7 +611,7 @@
   {
     "name": "Teesa",
     "genre": "Neo-classical",
-    "bio": "Theresa D’Agostino Sherman records as Teesa. She composed “Time Flows” for piano and published the score.",
+    "bio": "Teesa is one of our favourite voices in modern classical piano. She wrote “Time Flows” for solo piano and published the score so other pianists could play it.",
     "image": "media/artists/teesa-at-the-piano.webp",
     "links": [
       {
@@ -663,7 +668,7 @@
   {
     "name": "ÆSTRAL",
     "genre": "Electronic",
-    "bio": "Our single with ÆSTRAL, “Secrets”, drew over 200K streams across platforms in twelve months.",
+    "bio": "ÆSTRAL has shaped the underground wave scene for years. Our single together, “Secrets”, has drawn over 200K streams.",
     "featuredRelease": {
       "title": "Secrets",
       "image": "media/covers/1896358901.webp",
@@ -714,7 +719,7 @@
   {
     "name": "Open Ocean",
     "genre": "Electronic",
-    "bio": "We released Again with London producer Open Ocean.",
+    "bio": "We released Again with Open Ocean, a London producer working across wave and electronic music.",
     "featuredRelease": {
       "title": "Again",
       "image": "media/covers/1883205591.webp",
@@ -982,7 +987,7 @@
   {
     "name": "senn",
     "genre": "Outsider House",
-    "bio": "senn calls it “net music”. We released the producer’s single “feel me now”.",
+    "bio": "senn calls it “net music”. We work regularly with the electronic producer, whose releases with us include “feel me now”.",
     "image": "media/artists/senn.webp",
     "links": [
       {
@@ -1022,7 +1027,7 @@
   {
     "name": "FOOLHAUS",
     "genre": "Outsider House",
-    "bio": "FOOLHAUS makes outsider house and curates playlists. We released “Dramatic Side Quest”.",
+    "bio": "FOOLHAUS is a fixture in today’s outsider house scene, both as a producer and a playlist curator. We released “Dramatic Side Quest” together.",
     "image": "media/artists/foolhaus.webp",
     "links": [
       {
@@ -1095,7 +1100,7 @@
   {
     "name": "Bayne",
     "genre": "Alternative",
-    "bio": "Bailey and Taiyla Bayne sing together on “Nightmare”.",
+    "bio": "Brother and sister Bailey and Taiyla Bayne sing together on “Nightmare”. Hearing their two voices side by side gives the record its emotional weight.",
     "featuredRelease": {
       "title": "Nightmare",
       "image": "media/covers/6766969791.webp",
@@ -1136,7 +1141,7 @@
   {
     "name": "būgs",
     "genre": "Electronic",
-    "bio": "One half of acoast, būgs released “train ride” as a solo single.",
+    "bio": "Jazz house and lo-fi producer būgs is one half of acoast. Our solo releases with būgs include “train ride”.",
     "featuredRelease": {
       "title": "train ride",
       "image": "media/covers/6832775964.webp",
@@ -1175,50 +1180,9 @@
     ]
   },
   {
-    "name": "raketanadluh",
-    "genre": "Electronic",
-    "bio": "Our releases with beatmaker raketanadluh include “while the city sleeps”.",
-    "featuredRelease": {
-      "title": "while the city sleeps",
-      "image": "media/covers/6812909085.webp",
-      "url": "https://music.apple.com/gb/album/while-the-city-sleeps-single/6812909085"
-    },
-    "releaseCredits": [
-      {
-        "title": "while the city sleeps",
-        "url": "https://music.apple.com/gb/album/while-the-city-sleeps-single/6812909085",
-        "role": "Artist"
-      }
-    ],
-    "image": "media/artists/directory-raketanadluh.webp",
-    "imageType": "profile",
-    "imageAlt": "raketanadluh artist image",
-    "links": [
-      {
-        "label": "Spotify",
-        "url": "https://open.spotify.com/artist/1wVRlFkKsmiZQfUG4aQCB9"
-      },
-      {
-        "label": "Apple Music",
-        "url": "https://music.apple.com/gb/artist/raketanadluh/1894022597"
-      }
-    ],
-    "imageSource": "https://open.spotify.com/artist/1wVRlFkKsmiZQfUG4aQCB9",
-    "group": "featured",
-    "musicMentions": [
-      {
-        "text": "while the city sleeps",
-        "title": "while the city sleeps",
-        "artist": "raketanadluh",
-        "url": "https://music.apple.com/gb/album/while-the-city-sleeps/6812909085?i=6812909086",
-        "kind": "track"
-      }
-    ]
-  },
-  {
     "name": "24mg",
     "genre": "Electronic",
-    "bio": "Based in Riga, 24mg teamed up with eight40 on “isopropyl”.",
+    "bio": "Riga’s 24mg is your favourite producer’s favourite producer, always finding a new sound to bring to the dance floor. On “isopropyl”, he teams up with eight40.",
     "featuredRelease": {
       "title": "isopropyl",
       "image": "media/covers/6830901584.webp",
@@ -1299,7 +1263,7 @@
   {
     "name": "yuto oizumi",
     "genre": "Ambient",
-    "bio": "We released “yumeutsutsu” with yuto oizumi, an ambient producer based in Japan.",
+    "bio": "yuto oizumi is an ambient producer based in Japan. We released “yumeutsutsu” together.",
     "featuredRelease": {
       "title": "yumeutsutsu",
       "image": "media/covers/6826419750.webp",
@@ -1340,7 +1304,7 @@
   {
     "name": "kristall",
     "genre": "Witch house",
-    "bio": "kristall has made witch house on SoundCloud since 2018. We released the album exi(s)t(ence).",
+    "bio": "We released kristall’s album exi(s)t(ence), a take on ambient music that leaves room for echoes of underground rap and dance music.",
     "featuredRelease": {
       "title": "exi(s)t(ence)",
       "image": "media/covers/1872054439.webp",
@@ -1381,7 +1345,7 @@
   {
     "name": "DJ Darko",
     "genre": "Electronic",
-    "bio": "Felix Butzek started DJing at twelve. As DJ Darko, he makes lo-fi house records including “Mon Cheri”.",
+    "bio": "DJ Darko is a DJ and lo-fi house producer. Our releases together include “Mon Cheri”.",
     "featuredRelease": {
       "title": "Mon Cheri",
       "image": "media/covers/6773051227.webp",
@@ -1424,183 +1388,9 @@
     ]
   },
   {
-    "name": "ZKG",
-    "genre": "Electronic",
-    "bio": "Zdot and Krunchie make UK bass music as ZKG. We released their single “Can’t Hide It”.",
-    "featuredRelease": {
-      "title": "Can't Hide It",
-      "image": "media/covers/6773364838.webp",
-      "url": "https://music.apple.com/gb/album/cant-hide-it-single/6773364838"
-    },
-    "releaseCredits": [
-      {
-        "title": "Can't Hide It",
-        "url": "https://music.apple.com/gb/album/cant-hide-it-single/6773364838",
-        "role": "Artist"
-      }
-    ],
-    "image": "media/artists/directory-zkg.webp",
-    "imageType": "profile",
-    "imageAlt": "ZKG artist image",
-    "links": [
-      {
-        "label": "Spotify",
-        "url": "https://open.spotify.com/artist/6SXQM1iGWeRGGpxJKcl4uh"
-      },
-      {
-        "label": "Apple Music",
-        "url": "https://music.apple.com/gb/artist/zkg/744360310"
-      }
-    ],
-    "imageSource": "https://open.spotify.com/artist/6SXQM1iGWeRGGpxJKcl4uh",
-    "group": "featured",
-    "musicMentions": [
-      {
-        "text": "Can’t Hide It",
-        "title": "Can't Hide It",
-        "artist": "Zkg",
-        "url": "https://music.apple.com/gb/album/cant-hide-it/6773364838?i=6773364841",
-        "kind": "track"
-      }
-    ]
-  },
-  {
-    "name": "irsbnk.",
-    "genre": "Singer / producer",
-    "bio": "irsbnk. (pronounced “ears bank”) is the singer and producer behind “closer”.",
-    "featuredRelease": {
-      "title": "closer",
-      "image": "media/covers/6770631761.webp",
-      "url": "https://music.apple.com/gb/album/closer-single/6770631761"
-    },
-    "releaseCredits": [
-      {
-        "title": "closer",
-        "url": "https://music.apple.com/gb/album/closer-single/6770631761",
-        "role": "Artist"
-      }
-    ],
-    "image": "media/artists/directory-irsbnk.webp",
-    "imageType": "profile",
-    "imageAlt": "irsbnk. artist image",
-    "links": [
-      {
-        "label": "Spotify",
-        "url": "https://open.spotify.com/artist/0CmCOSGTQVPDaAHHQUbLiW"
-      },
-      {
-        "label": "Apple Music",
-        "url": "https://music.apple.com/gb/artist/irsbnk/1896469509"
-      }
-    ],
-    "imageSource": "https://open.spotify.com/artist/0CmCOSGTQVPDaAHHQUbLiW",
-    "group": "featured",
-    "musicMentions": [
-      {
-        "text": "closer",
-        "title": "closer",
-        "artist": "irsbnk.",
-        "url": "https://music.apple.com/gb/album/closer/6770631761?i=6770631763",
-        "kind": "track"
-      }
-    ]
-  },
-  {
-    "name": "Samson",
-    "genre": "UK rap",
-    "bio": "Samson produced “PENNYcount” and played its synths, with GBNGA on vocals.",
-    "featuredRelease": {
-      "title": "PENNYcount",
-      "image": "media/covers/1895219958.webp",
-      "url": "https://music.apple.com/gb/album/pennycount-single/1895219958"
-    },
-    "releaseCredits": [
-      {
-        "title": "PENNYcount",
-        "url": "https://music.apple.com/gb/album/pennycount-single/1895219958",
-        "role": "With GBNGA"
-      }
-    ],
-    "image": "media/artists/directory-samson.webp",
-    "imageType": "profile",
-    "imageAlt": "Samson artist image",
-    "links": [
-      {
-        "label": "Spotify",
-        "url": "https://open.spotify.com/artist/2I2FhyufVacXGtnLVt5mcp"
-      },
-      {
-        "label": "Apple Music",
-        "url": "https://music.apple.com/gb/artist/samson/1065437497"
-      },
-      {
-        "label": "Instagram",
-        "url": "https://www.instagram.com/samsonm_/"
-      }
-    ],
-    "imageSource": "https://open.spotify.com/artist/2I2FhyufVacXGtnLVt5mcp",
-    "group": "featured",
-    "musicMentions": [
-      {
-        "text": "PENNYcount",
-        "title": "PENNYcount",
-        "artist": "Samson & GBNGA",
-        "url": "https://music.apple.com/gb/album/pennycount/1895219958?i=6763221673",
-        "kind": "track"
-      }
-    ]
-  },
-  {
-    "name": "GBNGA",
-    "genre": "UK rap",
-    "bio": "GBNGA co-wrote “PENNYcount” with Samson and supplied the vocals.",
-    "featuredRelease": {
-      "title": "PENNYcount",
-      "image": "media/covers/1895219958.webp",
-      "url": "https://music.apple.com/gb/album/pennycount-single/1895219958"
-    },
-    "releaseCredits": [
-      {
-        "title": "PENNYcount",
-        "url": "https://music.apple.com/gb/album/pennycount-single/1895219958",
-        "role": "With Samson"
-      }
-    ],
-    "image": "media/artists/directory-gbnga.webp",
-    "imageType": "profile",
-    "imageAlt": "GBNGA artist image",
-    "links": [
-      {
-        "label": "Spotify",
-        "url": "https://open.spotify.com/artist/1ZbrCYB8p8VyeTxH5YnEqZ"
-      },
-      {
-        "label": "Apple Music",
-        "url": "https://music.apple.com/gb/artist/gbnga/1327030894"
-      },
-      {
-        "label": "Instagram",
-        "url": "https://www.instagram.com/gbenga3k/"
-      }
-    ],
-    "imageSource": "https://open.spotify.com/artist/1ZbrCYB8p8VyeTxH5YnEqZ",
-    "monthlyListeners": 259617,
-    "asOf": "2026-11-28",
-    "group": "featured",
-    "musicMentions": [
-      {
-        "text": "PENNYcount",
-        "title": "PENNYcount",
-        "artist": "Samson & GBNGA",
-        "url": "https://music.apple.com/gb/album/pennycount/1895219958?i=6763221673",
-        "kind": "track"
-      }
-    ]
-  },
-  {
     "name": "scruz",
     "genre": "Featured artist",
-    "bio": "SWU FM resident scruz produced “One To Watch” with namesbliss and played the drums on the record.",
+    "bio": "scruz has helped shape the sound of our records with namesbliss. He produced “One To Watch” and features on “Time It Takes”, “Same Old Story” and “Midas Touch”.",
     "featuredRelease": {
       "title": "One To Watch (feat. scruz)",
       "image": "media/covers/1859097261.webp",
@@ -1687,7 +1477,7 @@
   {
     "name": "t.o",
     "genre": "Collaborator",
-    "bio": "On “run it”, t.o produced and played keys behind namesbliss and Paul Stephan.",
+    "bio": "t.o produced “run it” for namesbliss and Paul Stephan.",
     "featuredRelease": {
       "title": "run it",
       "image": "media/covers/6791694293.webp",
@@ -1771,7 +1561,7 @@
   {
     "name": "CLARK",
     "genre": "Collaborator",
-    "bio": "CLARK played synth on “Same Old Story” and co-produced “Careful” with t.o.",
+    "bio": "CLARK co-produced “Careful” with t.o for namesbliss.",
     "featuredRelease": {
       "title": "Same Old Story (feat. scruz)",
       "image": "media/covers/6791694293.webp",
@@ -1904,7 +1694,7 @@
   {
     "name": "Paul Stephan",
     "genre": "Collaborator",
-    "bio": "Thamesmead rapper Paul Stephan joins namesbliss on “run it”, with t.o on keys and production.",
+    "bio": "Thamesmead rapper Paul Stephan joins namesbliss on “run it”.",
     "featuredRelease": {
       "title": "run it",
       "image": "media/covers/6791694293.webp",
@@ -1963,7 +1753,7 @@
   {
     "name": "Vagrant Real Estate",
     "genre": "Collaborator",
-    "bio": "Aberdeen producer Vagrant Real Estate made the beat for “ADHD” with namesbliss.",
+    "bio": "Aberdeen production veteran Vagrant Real Estate produced “ADHD” for namesbliss and worked with him and Alamay on “Tabula Rasa”.",
     "featuredRelease": {
       "title": "ADHD",
       "image": "media/covers/6791694293.webp",
@@ -2019,7 +1809,7 @@
   {
     "name": "Dylan Hingston",
     "genre": "Collaborator",
-    "bio": "Dylan Hingston produced and played piano on “Nervous System” for namesbliss.",
+    "bio": "Dylan Hingston produced “Nervous System” for namesbliss.",
     "featuredRelease": {
       "title": "Nervous System",
       "image": "media/covers/6791694293.webp",
@@ -2065,7 +1855,7 @@
   {
     "name": "Claudia Isaki",
     "genre": "Collaborator",
-    "bio": "French-Congolese singer-songwriter Claudia Isaki sings alongside namesbliss on “Careful”.",
+    "bio": "On the namesbliss album where’s bliss?, singer-songwriter Claudia Isaki joins him on “Careful”.",
     "featuredRelease": {
       "title": "Careful",
       "image": "media/covers/6791694293.webp",
@@ -2111,7 +1901,7 @@
   {
     "name": "Saiming",
     "genre": "Collaborator",
-    "bio": "South London rapper Saiming joins namesbliss on “Lively & Stravagant”, over drums by t.o.",
+    "bio": "South London rapper Saiming joins namesbliss on “Lively & Stravagant”.",
     "featuredRelease": {
       "title": "Lively & Stravagant",
       "image": "media/covers/6791694293.webp",

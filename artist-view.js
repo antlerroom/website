@@ -18,6 +18,15 @@
   }
 
   function musicLink(ref, label = ref.text || ref.title) {
+    if (ref.kind === 'image') {
+      const link = document.createElement('a');
+      link.className = 'ar-audio-link';
+      link.href = ref.url;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = label;
+      return link;
+    }
     const recording = referenceByUrl.get(ref.url);
     if (!recording) return document.createTextNode(label);
     const link = document.createElement('a');
@@ -41,7 +50,7 @@
     const items = new Map();
     const normalize = value => value.replace(/[’‘]/g, "'");
     for (const ref of refs) {
-      if (!referenceByUrl.has(ref.url) || !(ref.text || ref.title)) continue;
+      if ((!referenceByUrl.has(ref.url) && ref.kind !== 'image') || !(ref.text || ref.title)) continue;
       items.set(normalize(ref.text || ref.title), ref);
     }
     container.replaceChildren();
