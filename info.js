@@ -404,8 +404,16 @@
  });
  gallery.addEventListener('keydown', userInput, {capture:true});
  orbit.addEventListener('wheel', event => {
-  if (event.deltaX || event.shiftKey) userInput(event);
- }, {passive:true});
+  if (event.ctrlKey || !limit()) return;
+  userInput(event);
+  // Let native horizontal gestures retain their inertia. A vertical mouse wheel
+  // browses the same row when the pointer is over the discs.
+  if (event.shiftKey || Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
+  if (!event.cancelable) return;
+  event.preventDefault();
+  const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? orbit.clientWidth : 1;
+  orbit.scrollLeft += event.deltaY * unit;
+ }, {passive:false});
 
  // Touch and trackpads retain native axis locking, inertia and vertical page scrolling.
  // Mouse dragging only translates the native viewport; no synthetic momentum or snapping.

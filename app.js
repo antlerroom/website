@@ -27,6 +27,7 @@
   }
   themeButton.addEventListener('click',() => {
     root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    save('localStorage', 'ar-theme', root.dataset.theme);
     updateTheme();
   });
   updateTheme();
