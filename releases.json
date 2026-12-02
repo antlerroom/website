@@ -1195,6 +1195,7 @@
   },
   {
     "title": "PENNYcount",
+    "showOnHome": false,
     "artist": "Samson & GBNGA",
     "year": 2026,
     "date": "2026-04-18",
